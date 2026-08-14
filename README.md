@@ -18,6 +18,22 @@ It also documents the local **AP provisioning protocol**
 bug** in the AC Freedom app that makes it fail to adopt some units
 ([docs/pairing-timing-bug.md](docs/pairing-timing-bug.md)).
 
+## Use it as an agent skill
+
+This repo ships a Claude / agent skill at [`skills/auxfreedom/SKILL.md`](skills/auxfreedom/SKILL.md)
+that teaches an AI coding agent to drive these tools and carries the reverse-engineering
+findings. Install it with the [Vercel Labs `skills` CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add ElDavoo/auxfreedom            # auto-discovers skills/auxfreedom/SKILL.md
+npx skills add ElDavoo/auxfreedom --list     # preview first
+npx skills add ElDavoo/auxfreedom --skill auxfreedom   # target it explicitly
+```
+
+It lands in your `.claude/skills/` (or `.agents/skills/`) and loads whenever a task involves
+AUX / AC Freedom air conditioners. (The subcommand is `add` — the tool has no `install` verb.)
+Agents working *in* this repo should also read [AGENTS.md](AGENTS.md).
+
 ## Why this exists
 
 The hardware is Broadlink, so people reach for `python-broadlink` — but these units ignore
