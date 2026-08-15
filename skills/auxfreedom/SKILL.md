@@ -1,14 +1,16 @@
 ---
 name: auxfreedom
 description: >-
-  Control, enumerate, and register AUX / AC Freedom air conditioners through their cloud
-  (the smarthomecs ecosystem, on Broadlink WiFi modules). Use this whenever the user
-  mentions an AUX air conditioner, the AC Freedom app, a Broadlink-based AC that
-  python-broadlink or the Home Assistant Broadlink integration can't reach, the smarthomecs
-  cloud, or wants to programmatically turn on/off, set temperature or mode, or add/bind an
-  air conditioner to their account — even if they don't say "auxfreedom". Also the reference
-  for the reversed AUX cloud API (the undocumented device-bind call, the control envelope)
-  and the local AP provisioning protocol (a5a5 frames on UDP 12414/12416/2415).
+  Use whenever someone is trying to identify, control, script, or automate a WiFi air
+  conditioner that standard tools and integrations can't reach — or wants to bind/register
+  an AC to a cloud account by MAC without the vendor app. Any one of these signs is enough
+  to invoke it: python-broadlink or the Home Assistant Broadlink integration times out even
+  though the unit pings and has a Broadlink MAC; it was paired through AC Freedom or an AUX
+  app; it's a rebadged AUX (Ballu, Zanussi, Rovex, Royal Clima); it talks to
+  smarthomecs/ibroadlink; or its LAN traffic is a5a5-framed UDP on 12414/12416/2415.
+  Explains what that protocol is and gives working code to log in, list devices, read state,
+  set power/mode/temperature, schedule, and bind or recover devices the app refuses to pair.
+  Not for non-AC Broadlink gear (RM IR blasters, SP plugs) or Tuya-based ACs.
 ---
 
 # auxfreedom
